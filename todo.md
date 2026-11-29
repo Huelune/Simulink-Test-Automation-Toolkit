@@ -1,6 +1,6 @@
 # MATLAB 실행 요청
 
-작성: 2026-10-15. 결과를 붙여 주면 해당 절은 지운다.
+작성: 2026-10-15. 결과를 붙여 주면 해당 절은 지운다. 0절은 고정이라 지우지 않는다.
 
 블록은 고른 클론을 먼저 pull하고(`git pull --ff-only`, 이어서 `rehash`) 점검 함수 `st_todo_check` 하나만 부른다. 명령 기록에서
 블록을 다시 불러도 그때 할 점검이 돈다.
@@ -8,6 +8,28 @@
 블록은 고른 툴킷 폴더에 머문다. 모델마다 클론이 있고, 툴킷은 현재 폴더의 `st_setup.m`을 먼저 보고 어느 클론인지 정한다.
 화면에는 개수, Simulink 블록 종류 이름, 정해 둔 안내 문구만 찍는다. 테스트 케이스·모델·블록
 이름, 경로, 계정은 찍지 않는다(회사 내부 정보).
+
+## 0. (고정) 모두 지우고 처음부터 다시 만들기
+
+언제: 모델이나 Excel을 바꿔서 결과물 전체를 새로 만들 때. 자주 쓰는 절이라 지우지 않는다.
+
+고른 클론의 예전 결과, 대상마다 Harness와 그 입력(`<Harness>_HarnessInputs*.mat`), Test File을 지우고, 1단계부터 3·5·4단계
+(standalone, 최종 문서, 팀 제출 트리)까지 다시 만든다. 지운 것은 되돌릴 수 없다. 오래 걸린다.
+
+순서:
+1. 저장할 모델은 저장한다. 저장 안 한 모델이 있으면 아무것도 지우지 않고 멈춘다.
+2. 아래 블록을 붙여 넣고, 툴킷 폴더 창에서 다시 만들 모델의 클론을 고른다. 두 모델이면 클론마다 한 번씩 돌린다.
+
+```matlab
+clearvars; toolkitDir = uigetdir(pwd, '툴킷 폴더(st_setup.m이 있는 폴더)를 고르세요');
+if ~isequal(toolkitDir, 0), cd(toolkitDir); [pullStatus, ~] = system('set GIT_TERMINAL_PROMPT=0&& git pull --ff-only -q'); rehash; clear st_setup st_todo_check; if pullStatus, disp('git pull 실패 | cmd에서 이 클론 폴더로 가서 git pull을 해 보세요'); else, evalc('st_setup'); st_todo_check(0); end, end
+```
+
+확인할 것: 단위 테스트 실패 0, `Harness 지움 a / 대상 n`에서 a = n, `1단계(FORCE, 결과 정리 포함) OK`,
+`standalone 파이프라인 OK`, `5단계 최종 문서 OK`, `4단계 분류 OK`.
+
+돌려줄 것: 이상한 줄이 있을 때만 화면 캡처 한 장.
+
 
 ## 30. 결함 블록이 도달 불가인 이유 보기
 

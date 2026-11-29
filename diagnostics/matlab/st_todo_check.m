@@ -11,6 +11,9 @@ function st_todo_check(section)
 % when pointing this at another section.
 %
 % No argument: no section is pending; it says so and runs nothing.
+% 0: the fixed section at the top of todo.md, never deleted: delete
+% everything (results, Harnesses with their inputs, Test File) and rebuild
+% from step 1 to the team tree (st_rebuild_all).
 % 25: read-only, for each target the latest step 1 run marked EXCEPT, the C
 % build blocks of its CUT and the custom code settings of the Top Model,
 % its Harness and library (st_inspect_custom_code).
@@ -55,6 +58,9 @@ if nargin < 1
     return;
 end
 switch section
+    case 0
+        st_log(cfg, 'INFO', 'todo check start | fixed: delete all and rebuild');
+        st_rebuild_all();
     case 32
         st_log(cfg, 'INFO', 'todo check start | rebuild all, then the team tree results');
         if st_rebuild_all()
