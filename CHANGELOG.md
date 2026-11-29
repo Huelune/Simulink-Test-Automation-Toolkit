@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Test Case 이름이 `{CUT}_{ID}`가 아니어도 최종 문서에 ID를 적을 수 있습니다.** 대상 시트에 `CaseId` 열(`UID`,
+  `Case ID`, `케이스ID`도 인식)을 두고 값을 적으면 그 값이 최종 문서의 `ID` 열과 `Test Case ID`의 `{ID}`가 됩니다. 비운 행은
+  예전처럼 Test Case 이름에서 `{CUT}_` 뒤를 ID로 씁니다.
+
 - **팀 제출 트리에서 Test Manager 결과를 볼 수 있습니다.** 4단계 분류가 3단계에서 저장한 Test Manager 결과
   (`StandaloneCoverageResults.mldatx`)를 `테스트 보고서\`에 넣습니다(예전에는 건너뛰었습니다). `st_show_team_tree_results`는
   고른 트리에서 그 결과를 Test Manager로 가져와 보여 주고, CUT마다 `프로젝트\`의 standalone 모델을 열어 CVF를 건 Coverage

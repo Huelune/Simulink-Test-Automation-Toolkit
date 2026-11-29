@@ -238,6 +238,7 @@ CUT 하나입니다. 열 순서는 상관없고 이름으로 찾습니다.
 | `ExpectedUpdateMode` | 승인된 기준값이 있으면 **`OFF`** | 기본은 `APPLY` |
 | `CoverageFilterMode` | `ALL_CONTENT` | 3단계 standalone이 요구하는 조합 |
 | `CoverageBoundaryMode` | `CUT_ONLY` | 〃 |
+| `CaseId` | Test Case 이름이 `{CUTName}_{ID}`가 아닐 때만 ID(UID) | 최종 문서의 ID가 됩니다. 비우면 이름 끝의 ID를 씁니다 |
 | `CoverageFilterAction` | `EXCLUDE` | 〃 |
 | `CoverageFilterRationale` | 비어 있지 않은 사유 | 비어 있으면 3단계가 시작하지 않습니다. 커버리지를 검토하는 사람이 "왜 이 블록을 뺐는가"를 알아야 하기 때문입니다 |
 

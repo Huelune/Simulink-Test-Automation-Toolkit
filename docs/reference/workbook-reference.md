@@ -41,6 +41,7 @@ CUT 하나이고, 그 행에 적은 값이 그 CUT을 어떻게 준비하고 실
 | `CoverageBoundaryMode` | `Coverage Boundary Mode`, `커버리지경계모드` |
 | `PreparationMode` | `Preparation Mode`, `준비실행모드` |
 | `PreparationFromStage` | `Preparation From Stage`, `준비시작단계` |
+| `CaseId` | `Case ID`, `UID`, `케이스ID` |
 
 ## 1. 한눈에 보기
 
@@ -50,6 +51,7 @@ CUT 하나이고, 그 행에 적은 값이 그 CUT을 어떻게 준비하고 실
 | [`CUTPath`](#cutpath) | 예 | — | 그 Subsystem이 모델 어디에 있는지 |
 | [`HarnessName`](#harnessname) | 예 | — | 만들거나 재사용할 Harness 이름 |
 | [`TestCaseName`](#testcasename) | 예 | — | Test Manager에 만들 Test Case 이름 |
+| [`CaseId`](#caseid) | 아니요 | 빈 값 | 최종 문서에 적을 ID(UID) |
 | [`No`](#no) | 아니요 | Excel 순서 | 결과 폴더 번호 |
 | [`Enabled`](#enabled) | 아니요 | `true` | 이 행을 이번에 처리할지 |
 | [`SldvMode`](#sldvmode) | 아니요 | `OFF` | 입력 데이터를 어디서 가져올지 |
@@ -124,6 +126,14 @@ standalone 제출물의 산출물은 이 이름에 접두사를 붙여
 
 기본 설정(`cfg.OverwriteTestFile=false`)에서는 같은 이름의 Test Case가 이미 있으면
 건드리지 않고, 없는 것만 추가합니다.
+
+최종 문서는 이 이름이 `{CUTName}_{ID}`이면 `{ID}`를 ID로 씁니다. 그렇지 않은 이름은 [`CaseId`](#caseid)에 ID를 적습니다.
+
+### `CaseId`
+
+최종 문서의 `ID` 열과 `Test Case ID`(`UT_REQ_{CUT}_{ID}_{번호}`)의 `{ID}`에 쓸 값입니다. 적으면 Test Case 이름보다 먼저
+씁니다. 비우면 Test Case 이름에서 `{CUTName}_` 뒤를 씁니다. 둘 다 없으면 이름을 그대로 두고 결과 시트에
+`TESTCASE_ID_PATTERN_UNMATCHED`를 적습니다.
 
 ## 3. 실행 범위
 

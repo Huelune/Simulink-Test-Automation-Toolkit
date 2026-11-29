@@ -89,6 +89,7 @@ try
     [rows, ~, verifyCells, maxTimes, decisionBlockLists] = ...
         st_collect_specification_rows(cfg, 'STEP2', decisionScope, finderFactory);
     specification = st_specification_table(rows, verifyCells, maxTimes, decisionBlockLists);
+    specification = add_case_ids(specification, cfg);
     decisionOutcomes = st_final_document_decision_outcomes(cfg, source);
     % Renders the DecisionBlocks JSON into the Description text, with the
     % outcome each row's test took where the run recorded one.
@@ -290,4 +291,20 @@ end
 
 function path = canonical(path)
 path = char(java.io.File(char(path)).getCanonicalPath());
+end
+
+
+function specification = add_case_ids(specification, cfg)
+% The Excel's CaseId (UID) of each row's test case; empty where none is given.
+ids = repmat("", height(specification), 1);
+targets = st_load_targets(false);
+if ismember('CaseId', targets.Properties.VariableNames)
+    names = string(specification.('테스트 케이스명'));
+    for k = 1:numel(names)
+        hit = find(targets.TestCaseName == names(k) & targets.CaseId ~= "", 1);
+        if ~isempty(hit), ids(k) = targets.CaseId(hit); end
+    end
+end
+specification.CaseId = ids;
+st_log(cfg, 'INFO', 'Final document case ids | FromExcel=%d | Rows=%d', sum(ids ~= ""), numel(ids));
 end

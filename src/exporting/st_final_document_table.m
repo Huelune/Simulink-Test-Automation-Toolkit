@@ -104,18 +104,23 @@ function [identifier, caseId, reasons] = build_identifiers(specification)
 % A defect row shares its source row's scenario, so its own iteration name
 % (UT_REQ_{CUT}_{N+k}) takes the scenario's place; the ID would otherwise
 % repeat the source row's and read as DUPLICATE_TEST_CASE_ID.
+%
+% A filled CaseId (the Excel's CaseId/UID column) is the {ID} as it is, for
+% test cases whose name does not end in _{ID}.
 scenario = column_text(specification, 'Test Sequence scenario 명');
 iterationName = column_text(specification, 'Iteration명');
 defect = column_text(specification, 'DefectCode') ~= "";
 scenario(defect) = iterationName(defect);
 testCase = column_text(specification, '테스트 케이스명');
 cutName = strtrim(column_text(specification, '대상 모델명'));
+given = strtrim(column_text(specification, 'CaseId'));
 count = numel(scenario);
 identifier = scenario;
 caseId = testCase;
 reasons = repmat("", count, 1);
 for i = 1:count
-    id = extract_case_id(testCase(i), cutName(i));
+    id = given(i);
+    if strlength(id) == 0, id = extract_case_id(testCase(i), cutName(i)); end
     [stem, number] = split_scenario(scenario(i));
     if strlength(id) == 0 || strlength(number) == 0
         % Keep both names as they are so no cell goes blank, and say which

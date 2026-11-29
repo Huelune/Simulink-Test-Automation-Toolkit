@@ -8,7 +8,7 @@ function T = st_load_targets(onlyEnabled)
 %   MatVariableName, SldvTestCases, ExpectedUpdateMode, DefectInputScenario,
 %   CoverageFilterMode, CoverageFilterAction, CoverageFilterRationale,
 %   CoverageBoundaryMode,
-%   PreparationMode, PreparationFromStage
+%   PreparationMode, PreparationFromStage, CaseId (UID)
 %
 % Important:
 % - readtable trims leading and trailing whitespace from every text cell
@@ -377,6 +377,13 @@ for k = 1:numel(fields)
     values(ismissing(values)) = "";
     T.(fields{k}) = values(keep);
 end
+% CaseId is the ID the final document shows. Filled, it replaces the ID
+% read from TestCaseName ({CUT}_{ID}); for test cases named otherwise.
+idxCaseId = find_column_optional(names, {'CaseId','Case ID','UID','케이스ID'});
+CaseId = strings(height(raw),1);
+if ~isempty(idxCaseId), CaseId = strtrim(string(raw{:,idxCaseId})); end
+CaseId(ismissing(CaseId)) = "";
+T.CaseId = CaseId(keep);
 T = st_resolve_harness_clone_settings(T);
 
 if onlyEnabled
