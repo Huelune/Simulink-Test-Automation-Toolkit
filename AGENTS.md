@@ -49,6 +49,9 @@ must fit on one screen, because the user answers with a single screenshot.
   when it says no section is pending. The user keeps one clone per model,
   and a clone that has not pulled runs an earlier section's check (a second
   model's clone once made a third clone instead of running its section).
+- `commands.md` holds the standing blocks the user runs often (`st_todo_check(0)`
+  rebuilds all, `st_todo_check(31)` shows the team tree results). They are never
+  deleted, and those two section numbers are never pointed at another check.
 - Design the output for one screen: `clc` first, warnings off and restored,
   one line per item, passing items as a count, detail only for failures, at most
   about 40 lines of 120 columns. Write long text (full error reports) to a file

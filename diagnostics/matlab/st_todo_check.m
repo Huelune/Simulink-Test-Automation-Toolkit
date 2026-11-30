@@ -11,7 +11,8 @@ function st_todo_check(section)
 % when pointing this at another section.
 %
 % No argument: no section is pending; it says so and runs nothing.
-% 0: the fixed section at the top of todo.md, never deleted: delete
+% 0 and 31 are fixed: commands.md calls them, so never repoint them.
+% 0: delete
 % everything (results, Harnesses with their inputs, Test File) and rebuild
 % from step 1 to the team tree (st_rebuild_all).
 % 25: read-only, for each target the latest step 1 run marked EXCEPT, the C
