@@ -105,8 +105,9 @@ function [identifier, caseId, reasons] = build_identifiers(specification)
 % (UT_REQ_{CUT}_{N+k}) takes the scenario's place; the ID would otherwise
 % repeat the source row's and read as DUPLICATE_TEST_CASE_ID.
 %
-% A filled CaseId (the Excel's CaseId/UID column) is the {ID} as it is, for
-% test cases whose name does not end in _{ID}.
+% A filled CaseId (the Excel's CaseId/UID column) goes to column 2 as it is,
+% for test cases whose name does not end in _{ID}; column 1 then stays the
+% scenario name, UT_REQ_{CUT}_{NUM}, without the ID.
 scenario = column_text(specification, 'Test Sequence scenario 명');
 iterationName = column_text(specification, 'Iteration명');
 defect = column_text(specification, 'DefectCode') ~= "";
@@ -119,8 +120,11 @@ identifier = scenario;
 caseId = testCase;
 reasons = repmat("", count, 1);
 for i = 1:count
-    id = given(i);
-    if strlength(id) == 0, id = extract_case_id(testCase(i), cutName(i)); end
+    if strlength(given(i)) > 0
+        caseId(i) = given(i);
+        continue;
+    end
+    id = extract_case_id(testCase(i), cutName(i));
     [stem, number] = split_scenario(scenario(i));
     if strlength(id) == 0 || strlength(number) == 0
         % Keep both names as they are so no cell goes blank, and say which

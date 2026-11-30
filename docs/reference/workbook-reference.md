@@ -131,8 +131,8 @@ standalone 제출물의 산출물은 이 이름에 접두사를 붙여
 
 ### `CaseId`
 
-최종 문서의 `ID` 열과 `Test Case ID`(`UT_REQ_{CUT}_{ID}_{번호}`)의 `{ID}`에 쓸 값입니다. 적으면 Test Case 이름보다 먼저
-씁니다. 비우면 Test Case 이름에서 `{CUTName}_` 뒤를 씁니다. 둘 다 없으면 이름을 그대로 두고 결과 시트에
+최종 문서의 `ID` 열에 쓸 값입니다. 적으면 Test Case 이름보다 먼저 씁니다. 이때 `Test Case ID`는 ID 없이 시나리오 이름
+`UT_REQ_{CUT}_{번호}` 그대로입니다. 비우면 Test Case 이름에서 `{CUTName}_` 뒤를 씁니다. 둘 다 없으면 이름을 그대로 두고 결과 시트에
 `TESTCASE_ID_PATTERN_UNMATCHED`를 적습니다.
 
 ## 3. 실행 범위

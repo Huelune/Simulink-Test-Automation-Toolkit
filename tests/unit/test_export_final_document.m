@@ -50,7 +50,8 @@ verifyEqual(testCase, document.Results.('확인 필요')(1), "Y");
 end
 
 function testGivenCaseIdReplacesTheIdReadFromTheName(testCase)
-% A test case not named {CUT}_{ID} takes its ID from the Excel's CaseId (UID).
+% A test case not named {CUT}_{ID} takes its ID from the Excel's CaseId (UID);
+% the Test Case ID keeps the scenario name without it.
 specification = sample_specification();
 specification.("테스트 케이스명")(1) = "SecretManualCase";
 specification.CaseId = repmat("", height(specification), 1);
@@ -58,7 +59,7 @@ specification.CaseId(1) = " UID-777 ";
 document = st_final_document_table(base_config(), specification, ...
     empty_outcomes(), empty_source());
 verifyEqual(testCase, document.Sheet1.CaseId(1), "UID-777");
-verifyEqual(testCase, document.Sheet1.TestCaseID(1), "UT_REQ_Controller_UID-777_001");
+verifyEqual(testCase, document.Sheet1.TestCaseID(1), "UT_REQ_Controller_001");
 verifyFalse(testCase, contains(document.Results.('확인 사유')(1), ...
     "TESTCASE_ID_PATTERN_UNMATCHED"));
 end
